@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Book List{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Books</h1>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Title</th>
+      <th>Author</th>
+      <th>Genre</th>
+      <th>Published</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for b in books %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ b.title }}</td>
+      <td>{{ b.author }}</td>
+      <td>{{ b.genre }}</td>
+      <td>{{ b.published_date }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" class="text-center text-muted">No books yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<p class="mt-3 text-muted">API: <code>/api/books/?search=keyword</code></p>
+{% endblock %}
